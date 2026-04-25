@@ -1,0 +1,211 @@
+:root {
+  --primary-blue: #3b82f6;
+  --card-blur-intensity: 10px;
+  --card-border-opacity: 0.3;
+  --shadow-color: rgba(0, 0, 0, 0.3);
+  --background-darkness: rgba(17, 24, 39, 0.9);
+}
+
+body {
+  font-family: "Vazirmatn", sans-serif;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #111827;
+  overflow: hidden;
+  color: #eee;
+  background-image:
+    radial-gradient(circle, rgba(59, 130, 246, 0.1) 1px, transparent 1px),
+    radial-gradient(circle, rgba(59, 130, 246, 0.1) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center center;
+}
+
+.container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.login-card {
+  position: relative;
+  width: 90%;
+  max-width: 450px;
+  background: var(--background-darkness);
+  backdrop-filter: blur(var(--card-blur-intensity)) brightness(1.1);
+  -webkit-backdrop-filter: blur(var(--card-blur-intensity)) brightness(1.1);
+  border: 1px solid rgba(59, 130, 246, var(--card-border-opacity));
+  border-radius: 16px;
+  box-shadow:
+    0 15px 30px var(--shadow-color),
+    0 5px 15px rgba(59, 130, 246, 0.2);
+  padding: 30px;
+  box-sizing: border-box;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transform: perspective(1000px) rotateY(0deg);
+  transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.login-card:hover {
+  transform: perspective(1000px) rotateY(5deg) translateY(-2px);
+  box-shadow:
+    0 25px 40px rgba(0, 0, 0, 0.4),
+    0 10px 25px rgba(59, 130, 246, 0.3);
+}
+
+.card-content {
+  text-align: center;
+  transform: translateZ(20px);
+}
+
+.card-content h1 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: #fff;
+  font-weight: 700;
+}
+
+.card-content p {
+  font-size: 0.95rem;
+  color: #ccc;
+  margin-bottom: 30px;
+  font-weight: 300;
+}
+
+.input-group {
+  text-align: right;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.9rem;
+  color: #ddd;
+  margin-bottom: 8px;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 15px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(59, 130, 246, 0.4);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 1rem;
+  font-family: "Vazirmatn", sans-serif;
+  box-sizing: border-box;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+  border-color: var(--primary-blue);
+  background: rgba(59, 130, 246, 0.15);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.login-button {
+  width: 100%;
+  padding: 12px 20px;
+  background-color: var(--primary-blue);
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.login-button:hover {
+  background-color: #2563eb;
+  box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+  transform: translateY(-2px);
+}
+
+.forgot-password {
+  margin-top: 20px;
+  font-size: 0.85rem;
+}
+
+.forgot-password a {
+  color: var(--primary-blue);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.forgot-password a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.container::before,
+.container::after {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(
+    circle,
+    rgba(59, 130, 246, 0.4) 0%,
+    transparent 60%
+  );
+  opacity: 0.5;
+  border-radius: 50%;
+  filter: blur(40px);
+  -webkit-filter: blur(40px);
+}
+
+.container::before {
+  top: 20%;
+  left: 10%;
+  animation: float1 8s infinite ease-in-out;
+}
+
+.container::after {
+  bottom: 10%;
+  right: 15%;
+  background: radial-gradient(
+    circle,
+    rgba(139, 92, 246, 0.4) 0%,
+    transparent 60%
+  );
+  animation: float2 10s infinite ease-in-out;
+}
+
+@keyframes float1 {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-30px) rotate(180deg);
+  }
+  100% {
+    transform: translateY(0) rotate(360deg);
+  }
+}
+
+@keyframes float2 {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(30px) rotate(-180deg);
+  }
+  100% {
+    transform: translateY(0) rotate(-360deg);
+  }
+}
